@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+
+ {% block title %} contact{% endblock title %}
+
+{% block body %}<div class="container d-flex flex-column align-items-center justify-content-center min-vh-100 py-5">
+  <div class="w-100" style="max-width: 500px;">
+    <div class="text-center mb-4">
+      <img src="/static/assets/img4.png" class="img-fluid mb-3" alt="Contact us">
+      <h1 class="h3 fw-bold text-dark">Contact us</h1>
+    </div>
+
+    <form method="post" action="/contact" class="bg-white p-4 rounded shadow">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" name="name" id="name" placeholder="Enter your Name" class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" name="email" id="email" required class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label for="phone" class="form-label">Phone number</label>
+        <input type="number" name="phone" id="phone" placeholder="Enter your phone number" class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label for="desc" class="form-label">Description</label>
+        <textarea id="desc" name="desc" rows="4" class="form-control"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">
+        Submit
+      </button>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+
+{% endblock body %}
